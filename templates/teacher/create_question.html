@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Create Question</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+
+            background:#0f172a;
+
+            color:white;
+
+            padding:40px;
+        }
+
+        .container{
+
+            width:600px;
+
+            margin:auto;
+
+            background:#1e293b;
+
+            padding:40px;
+
+            border-radius:20px;
+        }
+
+        h1{
+
+            text-align:center;
+
+            margin-bottom:30px;
+        }
+
+        input,
+        select,
+        textarea{
+
+            width:100%;
+
+            padding:15px;
+
+            margin-bottom:20px;
+
+            border:none;
+
+            border-radius:10px;
+
+            font-size:16px;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:10px;
+
+            background:#22c55e;
+
+            color:white;
+
+            font-size:18px;
+
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+
+        ➕ Create Question
+
+    </h1>
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <!-- SUBJECT -->
+
+        <select name="subject"
+                required>
+
+            <option value="">
+
+                Select Subject
+
+            </option>
+
+            {% for subject in subjects %}
+
+            <option value="{{ subject.id }}">
+
+                {{ subject.subject_name }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <!-- QUESTION -->
+
+        <textarea
+            name="question"
+            placeholder="Enter Question"
+            required></textarea>
+
+
+        <!-- OPTIONS -->
+
+        <input type="text"
+               name="option1"
+               placeholder="Option 1"
+               required>
+
+
+        <input type="text"
+               name="option2"
+               placeholder="Option 2"
+               required>
+
+
+        <input type="text"
+               name="option3"
+               placeholder="Option 3"
+               required>
+
+
+        <input type="text"
+               name="option4"
+               placeholder="Option 4"
+               required>
+
+
+        <!-- CORRECT ANSWER -->
+
+        <input type="text"
+               name="correct_answer"
+               placeholder="Correct Answer"
+               required>
+
+
+        <!-- BUTTON -->
+
+        <button type="submit">
+
+            Save Question
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

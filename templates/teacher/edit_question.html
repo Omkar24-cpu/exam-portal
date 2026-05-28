@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Edit Question</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+
+            background:#0f172a;
+
+            color:white;
+
+            padding:40px;
+        }
+
+        .container{
+
+            width:650px;
+
+            margin:auto;
+
+            background:#1e293b;
+
+            padding:40px;
+
+            border-radius:20px;
+        }
+
+        h1{
+
+            text-align:center;
+
+            margin-bottom:30px;
+        }
+
+        input,
+        select,
+        textarea{
+
+            width:100%;
+
+            padding:15px;
+
+            margin-bottom:20px;
+
+            border:none;
+
+            border-radius:10px;
+
+            font-size:16px;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:10px;
+
+            background:#f59e0b;
+
+            color:white;
+
+            font-size:18px;
+
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+
+        ✏️ Edit Question
+
+    </h1>
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <!-- SUBJECT -->
+
+        <select name="subject">
+
+            {% for subject in subjects %}
+
+            <option value="{{ subject.id }}"
+
+                {% if question.subject.id == subject.id %}
+                    selected
+                {% endif %}>
+
+                {{ subject.subject_name }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <!-- QUESTION -->
+
+        <textarea
+            name="question">{{ question.question_text }}</textarea>
+
+
+        <!-- OPTIONS -->
+
+        <input type="text"
+               name="option1"
+               value="{{ question.option1 }}">
+
+
+        <input type="text"
+               name="option2"
+               value="{{ question.option2 }}">
+
+
+        <input type="text"
+               name="option3"
+               value="{{ question.option3 }}">
+
+
+        <input type="text"
+               name="option4"
+               value="{{ question.option4 }}">
+
+
+        <!-- CORRECT ANSWER -->
+
+        <input type="text"
+               name="correct_answer"
+               value="{{ question.correct_answer }}">
+
+
+        <!-- BUTTON -->
+
+        <button type="submit">
+
+            Update Question
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        Start Test
+
+    </title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+
+            background:#020c2b;
+
+            color:white;
+
+            padding:20px;
+
+            user-select:none;
+        }
+
+        .main-layout{
+
+            display:flex;
+
+            gap:20px;
+        }
+
+        /* ==========================================
+        SIDEBAR
+        ========================================== */
+
+        .question-sidebar{
+
+            width:260px;
+
+            background:#111827;
+
+            padding:20px;
+
+            border-radius:20px;
+
+            height:fit-content;
+
+            position:sticky;
+
+            top:20px;
+        }
+
+        .question-sidebar h2{
+
+            text-align:center;
+
+            margin-bottom:20px;
+        }
+
+        .question-grid{
+
+            display:grid;
+
+            grid-template-columns:repeat(4,1fr);
+
+            gap:12px;
+        }
+
+        .q-number{
+
+            width:45px;
+
+            height:45px;
+
+            border-radius:10px;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            cursor:pointer;
+
+            font-weight:bold;
+
+            color:white;
+        }
+
+        /* NOT VISITED */
+
+        .not-visited{
+
+            background:#2563eb;
+        }
+
+        /* VISITED */
+
+        .visited{
+
+            background:#dc2626;
+        }
+
+        /* ANSWERED */
+
+        .answered{
+
+            background:#16a34a;
+        }
+
+
+        /* ==========================================
+        MAIN CONTAINER
+        ========================================== */
+
+        .container{
+
+            flex:1;
+
+            background:#111827;
+
+            padding:40px;
+
+            border-radius:25px;
+        }
+
+        h1{
+
+            margin-bottom:20px;
+        }
+
+        .warning{
+
+            background:#dc2626;
+
+            padding:15px;
+
+            border-radius:10px;
+
+            text-align:center;
+
+            margin-bottom:30px;
+
+            font-size:18px;
+
+            font-weight:bold;
+        }
+
+        .question-box{
+
+            background:#020617;
+
+            padding:30px;
+
+            border-radius:20px;
+
+            margin-bottom:30px;
+        }
+
+        .question{
+
+            font-size:28px;
+
+            margin-bottom:25px;
+        }
+
+        .option{
+
+            margin-bottom:18px;
+
+            font-size:22px;
+        }
+
+        .submit-btn{
+
+            width:100%;
+
+            padding:18px;
+
+            border:none;
+
+            border-radius:15px;
+
+            background:#16a34a;
+
+            color:white;
+
+            font-size:22px;
+
+            cursor:pointer;
+
+            margin-top:25px;
+        }
+
+        .timer{
+
+            position:fixed;
+
+            top:20px;
+
+            right:20px;
+
+            background:#dc2626;
+
+            padding:18px;
+
+            border-radius:15px;
+
+            font-size:28px;
+
+            font-weight:bold;
+
+            z-index:1000;
+        }
+
+        .start-page{
+
+            width:100%;
+
+            height:90vh;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+        }
+
+        .start-box{
+
+            width:650px;
+
+            background:#1e293b;
+
+            padding:40px;
+
+            border-radius:25px;
+
+            text-align:center;
+        }
+
+        .start-box h1{
+
+            font-size:42px;
+
+            margin-bottom:25px;
+        }
+
+        .start-box p{
+
+            font-size:20px;
+
+            margin-bottom:15px;
+        }
+
+        .instruction{
+
+            background:#0f172a;
+
+            padding:25px;
+
+            border-radius:15px;
+
+            text-align:left;
+
+            margin-bottom:30px;
+
+            line-height:1.8;
+
+            font-size:18px;
+        }
+
+        .instruction h2{
+
+            margin-bottom:15px;
+        }
+
+        .start-btn{
+
+            padding:15px 30px;
+
+            border:none;
+
+            border-radius:15px;
+
+            background:#22c55e;
+
+            color:white;
+
+            font-size:24px;
+
+            cursor:pointer;
+        }
+
+        .question-actions{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            margin-top:25px;
+        }
+
+        .nav-btn{
+
+            padding:12px 25px;
+
+            border:none;
+
+            border-radius:10px;
+
+            background:#2563eb;
+
+            color:white;
+
+            cursor:pointer;
+
+            font-size:18px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+<!-- ==========================================
+START PAGE
+========================================== -->
+
+<div class="start-page"
+     id="startPage">
+
+    <div class="start-box">
+
+        <h1>
+
+            {{ subject.subject_name }} Test
+
+        </h1>
+
+        <p>
+
+            Click below button to start your exam 🚀
+
+        </p>
+
+        <br>
+
+        <div class="instruction">
+
+            <h2>
+
+                📌 Instructions
+
+            </h2>
+
+            <p>
+
+                ✅ Total Questions :
+                {{ questions.count }}
+
+            </p>
+
+            <p>
+
+                ✅ Total Time :
+                30 Minutes
+
+            </p>
+
+            <p>
+
+                ⚠️ Tab Switch = Direct Auto Submit
+
+            </p>
+
+            <p>
+
+                ⚠️ 1 Time Minimize = Warning
+
+            </p>
+
+            <p>
+
+                ⚠️ 2nd Time Minimize = Auto Submit
+
+            </p>
+
+            <p>
+
+                ❌ Copy Disabled
+
+            </p>
+
+            <p>
+
+                ❌ Right Click Disabled
+
+            </p>
+
+        </div>
+
+        <button class="start-btn"
+                onclick="startExam()">
+
+            Start Exam
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================================
+EXAM PAGE
+========================================== -->
+
+<div class="main-layout"
+     id="examPage"
+     style="display:none;">
+
+    <!-- SIDEBAR -->
+
+    <div class="question-sidebar">
+
+        <h2>
+
+            Questions
+
+        </h2>
+
+        <div class="question-grid">
+
+            {% for q in questions %}
+
+            <div class="q-number not-visited"
+                 id="nav{{ forloop.counter }}"
+                 onclick="goToQuestion({{ forloop.counter }})">
+
+                {{ forloop.counter }}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+        <!-- TIMER -->
+
+        <div class="timer"
+             id="timer">
+
+            30:00
+
+        </div>
+
+
+        <h1>
+
+            {{ subject.subject_name }} Test
+
+        </h1>
+
+
+        <div class="warning">
+
+            ⚠️ Do Not Switch Tabs Or Minimize Screen
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <form method="POST"
+              action="/submit-test/{{ subject.id }}/"
+              id="examForm">
+
+            {% csrf_token %}
+
+
+            {% for q in questions %}
+
+            <div class="question-box question-slide"
+                 id="question{{ forloop.counter }}"
+                 style="{% if not forloop.first %}display:none;{% endif %}">
+
+                <div class="question">
+
+                    Q{{ forloop.counter }}.
+                    {{ q.question_text }}
+
+                </div>
+
+
+                <div class="option">
+
+                    <input type="radio"
+                           name="{{ q.id }}"
+                           value="{{ q.option1 }}">
+
+                    {{ q.option1 }}
+
+                </div>
+
+
+                <div class="option">
+
+                    <input type="radio"
+                           name="{{ q.id }}"
+                           value="{{ q.option2 }}">
+
+                    {{ q.option2 }}
+
+                </div>
+
+
+                <div class="option">
+
+                    <input type="radio"
+                           name="{{ q.id }}"
+                           value="{{ q.option3 }}">
+
+                    {{ q.option3 }}
+
+                </div>
+
+
+                <div class="option">
+
+                    <input type="radio"
+                           name="{{ q.id }}"
+                           value="{{ q.option4 }}">
+
+                    {{ q.option4 }}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+
+            <!-- QUESTION NAVIGATION -->
+
+            <div class="question-actions">
+
+                <button type="button"
+                        class="nav-btn"
+                        onclick="previousQuestion()">
+
+                    Previous
+
+                </button>
+
+                <button type="button"
+                        class="nav-btn"
+                        onclick="nextQuestion()">
+
+                    Next
+
+                </button>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button type="submit"
+                    class="submit-btn"
+                    onclick="manualSubmit()">
+
+                Submit Test
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================================
+WARNING POPUP
+========================================== -->
+
+<div id="warningPopup"
+
+     style="
+
+     display:none;
+     position:fixed;
+     top:0;
+     left:0;
+     width:100%;
+     height:100%;
+     background:rgba(0,0,0,0.8);
+     z-index:9999;
+     justify-content:center;
+     align-items:center;
+
+     ">
+
+    <div style="
+
+        background:#111827;
+        padding:40px;
+        border-radius:20px;
+        text-align:center;
+        width:450px;
+
+    ">
+
+        <h2 style="margin-bottom:20px;">
+
+            Warning ⚠️
+
+        </h2>
+
+        <p style="font-size:20px; margin-bottom:25px;">
+
+            Do not minimize screen again.<br>
+            Next minimize will auto submit.
+
+        </p>
+
+        <button onclick="closeWarning()"
+
+                style="
+
+                padding:12px 30px;
+                border:none;
+                border-radius:10px;
+                background:#dc2626;
+                color:white;
+                font-size:18px;
+                cursor:pointer;
+
+                ">
+
+            OK
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+    // ==========================================
+    // VARIABLES
+    // ==========================================
+
+    let examStarted = false;
+
+    let minimizeCount = 0;
+
+    let isSubmitting = false;
+
+    let manualSubmitClicked = false;
+
+    let currentQuestion = 1;
+
+    let totalQuestions = {{ questions.count }};
+
+
+
+    // ==========================================
+    // START EXAM
+    // ==========================================
+
+    function startExam(){
+
+        examStarted = true;
+
+        let elem = document.documentElement;
+
+        if(elem.requestFullscreen){
+
+            elem.requestFullscreen();
+        }
+
+        document.getElementById(
+
+            "startPage"
+
+        ).style.display = "none";
+
+
+        document.getElementById(
+
+            "examPage"
+
+        ).style.display = "flex";
+
+
+        updateQuestionStatus();
+    }
+
+
+
+    // ==========================================
+    // MANUAL SUBMIT
+    // ==========================================
+
+    function manualSubmit(){
+
+        manualSubmitClicked = true;
+
+        isSubmitting = true;
+    }
+
+
+
+    // ==========================================
+    // TAB SWITCH
+    // ==========================================
+
+    document.addEventListener(
+
+        "visibilitychange",
+
+        function(){
+
+            if(!examStarted){
+
+                return;
+            }
+
+            if(isSubmitting || manualSubmitClicked){
+
+                return;
+            }
+
+            // TAB SWITCH
+
+            if(document.hidden){
+
+                isSubmitting = true;
+
+                alert(
+
+                    "Tab Switch Detected!\nTest Auto Submitted."
+                );
+
+                document.getElementById(
+
+                    "examForm"
+
+                ).submit();
+            }
+        }
+    );
+
+
+
+    // ==========================================
+    // FULLSCREEN EXIT
+    // ==========================================
+
+    document.addEventListener(
+
+        "fullscreenchange",
+
+        function(){
+
+            if(!examStarted){
+
+                return;
+            }
+
+            if(isSubmitting || manualSubmitClicked){
+
+                return;
+            }
+
+            // EXIT FULLSCREEN
+
+            if(!document.fullscreenElement){
+
+                minimizeCount++;
+
+
+                // ======================================
+                // 1ST MINIMIZE = WARNING
+                // ======================================
+
+                if(minimizeCount == 1){
+
+                    document.getElementById(
+
+                        "warningPopup"
+
+                    ).style.display = "flex";
+                }
+
+
+                // ======================================
+                // 2ND MINIMIZE = AUTO SUBMIT
+                // ======================================
+
+                else{
+
+                    isSubmitting = true;
+
+                    alert(
+
+                        "Exam Auto Submitted!"
+                    );
+
+                    document.getElementById(
+
+                        "examForm"
+
+                    ).submit();
+                }
+            }
+        }
+    );
+
+
+
+    // ==========================================
+    // CLOSE WARNING
+    // ==========================================
+
+    function closeWarning(){
+
+        document.getElementById(
+
+            "warningPopup"
+
+        ).style.display = "none";
+
+
+        // RETURN FULLSCREEN
+
+        let elem = document.documentElement;
+
+        if(elem.requestFullscreen){
+
+            elem.requestFullscreen();
+        }
+    }
+
+
+
+    // ==========================================
+    // COPY DISABLE
+    // ==========================================
+
+    document.addEventListener(
+
+        "copy",
+
+        function(e){
+
+            e.preventDefault();
+
+            alert(
+
+                "Copy Disabled During Exam!"
+            );
+        }
+    );
+
+
+
+    // ==========================================
+    // TEXT SELECT DISABLE
+    // ==========================================
+
+    document.addEventListener(
+
+        "selectstart",
+
+        function(e){
+
+            e.preventDefault();
+        }
+    );
+
+
+
+    // ==========================================
+    // RIGHT CLICK DISABLE
+    // ==========================================
+
+    document.addEventListener(
+
+        "contextmenu",
+
+        function(e){
+
+            e.preventDefault();
+        }
+    );
+
+
+
+    // ==========================================
+    // TIMER
+    // ==========================================
+
+    let totalTime = 30 * 60;
+
+
+    let timer = setInterval(function(){
+
+        let minutes = Math.floor(
+
+            totalTime / 60
+        );
+
+        let seconds = totalTime % 60;
+
+
+        if(seconds < 10){
+
+            seconds = "0" + seconds;
+        }
+
+
+        document.getElementById(
+
+            "timer"
+
+        ).innerHTML = minutes + ":" + seconds;
+
+
+        totalTime--;
+
+
+        // TIME OVER
+
+        if(totalTime < 0){
+
+            clearInterval(timer);
+
+            alert(
+
+                "Time Up!\nTest Auto Submitted."
+            );
+
+            document.getElementById(
+
+                "examForm"
+
+            ).submit();
+        }
+
+    },1000);
+
+
+
+
+    // ==========================================
+    // NEXT QUESTION
+    // ==========================================
+
+    function nextQuestion(){
+
+        if(currentQuestion < totalQuestions){
+
+            document.getElementById(
+
+                "question" + currentQuestion
+
+            ).style.display = "none";
+
+
+            currentQuestion++;
+
+
+            document.getElementById(
+
+                "question" + currentQuestion
+
+            ).style.display = "block";
+
+
+            updateQuestionStatus();
+        }
+    }
+
+
+
+    // ==========================================
+    // PREVIOUS QUESTION
+    // ==========================================
+
+    function previousQuestion(){
+
+        if(currentQuestion > 1){
+
+            document.getElementById(
+
+                "question" + currentQuestion
+
+            ).style.display = "none";
+
+
+            currentQuestion--;
+
+
+            document.getElementById(
+
+                "question" + currentQuestion
+
+            ).style.display = "block";
+
+
+            updateQuestionStatus();
+        }
+    }
+
+
+
+    // ==========================================
+    // GO TO QUESTION
+    // ==========================================
+
+    function goToQuestion(number){
+
+        document.getElementById(
+
+            "question" + currentQuestion
+
+        ).style.display = "none";
+
+
+        currentQuestion = number;
+
+
+        document.getElementById(
+
+            "question" + currentQuestion
+
+        ).style.display = "block";
+
+
+        updateQuestionStatus();
+    }
+
+
+
+    // ==========================================
+    // UPDATE STATUS COLORS
+    // ==========================================
+
+    function updateQuestionStatus(){
+
+        for(let i=1; i<=totalQuestions; i++){
+
+            let nav = document.getElementById(
+
+                "nav" + i
+            );
+
+            let questionBox = document.getElementById(
+
+                "question" + i
+            );
+
+
+            let checked = questionBox.querySelector(
+
+                "input[type='radio']:checked"
+            );
+
+
+            // ANSWERED
+
+            if(checked){
+
+                nav.classList.remove(
+
+                    "not-visited",
+                    "visited"
+                );
+
+                nav.classList.add(
+
+                    "answered"
+                );
+            }
+
+            // VISITED
+
+            else if(i < currentQuestion){
+
+                nav.classList.remove(
+
+                    "not-visited",
+                    "answered"
+                );
+
+                nav.classList.add(
+
+                    "visited"
+                );
+            }
+        }
+    }
+
+
+
+    // ==========================================
+    // RADIO CHANGE
+    // ==========================================
+
+    document.querySelectorAll(
+
+        "input[type='radio']"
+
+    ).forEach(function(radio){
+
+        radio.addEventListener(
+
+            "change",
+
+            function(){
+
+                updateQuestionStatus();
+            }
+        );
+    });
+
+</script>

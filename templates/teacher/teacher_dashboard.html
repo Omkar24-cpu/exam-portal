@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Dashboard</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            display:flex;
+            background:#08142c;
+            color:white;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar{
+
+            width:260px;
+
+            height:100vh;
+
+            background:#111827;
+
+            padding:30px;
+
+            position:fixed;
+        }
+
+        .logo{
+
+            font-size:30px;
+
+            font-weight:bold;
+
+            color:#00b4d8;
+
+            margin-bottom:50px;
+        }
+
+        .menu a{
+
+            display:block;
+
+            text-decoration:none;
+
+            color:white;
+
+            padding:15px;
+
+            margin-bottom:15px;
+
+            background:#14213d;
+
+            border-radius:12px;
+
+            transition:0.3s;
+        }
+
+        .menu a:hover{
+
+            background:#00b4d8;
+        }
+
+        /* MAIN */
+
+        .main{
+
+            margin-left:260px;
+
+            width:100%;
+
+            padding:40px;
+        }
+
+        /* TOP */
+
+        .top{
+
+            background:#14213d;
+
+            padding:35px;
+
+            border-radius:20px;
+
+            margin-bottom:30px;
+        }
+
+        .top h1{
+
+            margin-bottom:10px;
+        }
+
+        .top p{
+
+            color:#cbd5e1;
+        }
+
+        /* BUTTONS */
+
+        .buttons{
+
+            margin-top:25px;
+        }
+
+        .buttons a{
+
+            display:inline-block;
+
+            text-decoration:none;
+
+            padding:14px 25px;
+
+            background:#00b4d8;
+
+            color:white;
+
+            border-radius:10px;
+
+            margin-right:15px;
+
+            font-weight:bold;
+        }
+
+        /* SUBJECTS */
+
+        .subjects{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(280px,1fr));
+
+            gap:25px;
+        }
+
+        .card{
+
+            background:#14213d;
+
+            padding:30px;
+
+            border-radius:20px;
+
+            transition:0.3s;
+        }
+
+        .card:hover{
+
+            transform:translateY(-5px);
+        }
+
+        .card h2{
+
+            margin-bottom:15px;
+
+            color:#00b4d8;
+        }
+
+        .card p{
+
+            color:#cbd5e1;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+
+            Teacher Panel
+
+        </div>
+
+        <div class="menu">
+
+            <a href="#">
+
+                Dashboard
+
+            </a>
+
+            <a href="/create-subject/">
+
+                Create Subject
+
+            </a>
+
+           <a href="/view-questions/">
+
+    View Questions
+
+</a>
+
+            <a href="/">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <!-- TOP SECTION -->
+
+        <div class="top">
+
+            <h1>
+
+                Welcome {{ request.session.teacher_name }}
+
+            </h1>
+
+            <p>
+
+                Manage Subjects and Questions 🚀
+
+            </p>
+
+            <div class="buttons">
+
+                <a href="/create-subject/">
+
+                    Create Subject
+
+                </a>
+
+                <a href="/create-question/">
+
+                    Create Question
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBJECTS -->
+
+        <div class="subjects">
+
+            {% for subject in subjects %}
+
+            <div class="card">
+
+                <h2>
+
+                    {{ subject.subject_name }}
+
+                </h2>
+
+                <p>
+
+                    Subject Created Successfully
+
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

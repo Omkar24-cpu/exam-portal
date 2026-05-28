@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>View Questions</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            background:#04133b;
+
+            font-family:Arial, sans-serif;
+
+            color:white;
+
+            display:flex;
+
+            min-height:100vh;
+        }
+
+
+
+        /* =========================================
+           SIDEBAR
+        ========================================= */
+
+        .sidebar{
+
+            width:230px;
+
+            background:#0b1833;
+
+            padding:30px 20px;
+        }
+
+        .logo{
+
+            font-size:38px;
+
+            font-weight:bold;
+
+            color:#00c3ff;
+
+            line-height:48px;
+
+            margin-bottom:50px;
+        }
+
+        .menu a{
+
+            display:block;
+
+            background:#14254d;
+
+            color:white;
+
+            text-decoration:none;
+
+            padding:15px 18px;
+
+            margin-bottom:20px;
+
+            border-radius:15px;
+
+            font-size:18px;
+
+            transition:0.3s;
+        }
+
+        .menu a:hover{
+
+            background:#1f3b73;
+        }
+
+
+
+        /* =========================================
+           MAIN CONTENT
+        ========================================= */
+
+        .main{
+
+            flex:1;
+
+            padding:35px;
+        }
+
+        .title{
+
+            font-size:38px;
+
+            margin-bottom:30px;
+        }
+
+
+
+        /* =========================================
+           FILTER SECTION
+        ========================================= */
+
+        .filter-box{
+
+            display:flex;
+
+            gap:15px;
+
+            margin-bottom:30px;
+        }
+
+        select{
+
+            width:320px;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:12px;
+
+            font-size:16px;
+
+            outline:none;
+        }
+
+        .filter-btn{
+
+            background:#00b4d8;
+
+            color:white;
+
+            border:none;
+
+            padding:15px 25px;
+
+            border-radius:12px;
+
+            font-size:16px;
+
+            cursor:pointer;
+        }
+
+        .filter-btn:hover{
+
+            background:#0096c7;
+        }
+
+
+
+        /* =========================================
+           TABLE
+        ========================================= */
+
+        .table-box{
+
+            overflow-x:auto;
+        }
+
+        table{
+
+            width:100%;
+
+            border-collapse:collapse;
+
+            background:#16264d;
+
+            border-radius:20px;
+
+            overflow:hidden;
+        }
+
+        th{
+
+            background:#2d9cca;
+
+            padding:18px;
+
+            font-size:20px;
+
+            text-align:center;
+        }
+
+        td{
+
+            padding:20px;
+
+            text-align:center;
+
+            border-bottom:1px solid rgba(255,255,255,0.08);
+
+            font-size:17px;
+        }
+
+        tr:hover{
+
+            background:#20386b;
+        }
+
+
+
+        /* =========================================
+           QUESTION TEXT
+        ========================================= */
+
+        .question-text{
+
+            max-width:400px;
+
+            margin:auto;
+
+            word-wrap:break-word;
+
+            line-height:26px;
+        }
+
+
+
+        /* =========================================
+           BUTTONS
+        ========================================= */
+
+        .edit-btn{
+
+            background:#f59e0b;
+
+            color:white;
+
+            text-decoration:none;
+
+            padding:10px 20px;
+
+            border-radius:10px;
+
+            font-size:15px;
+
+            transition:0.3s;
+        }
+
+        .edit-btn:hover{
+
+            background:#d97706;
+        }
+
+        .delete-btn{
+
+            background:#ef4444;
+
+            color:white;
+
+            text-decoration:none;
+
+            padding:10px 20px;
+
+            border-radius:10px;
+
+            font-size:15px;
+
+            transition:0.3s;
+        }
+
+        .delete-btn:hover{
+
+            background:#dc2626;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+
+            Teacher<br>Panel
+
+        </div>
+
+
+        <div class="menu">
+
+            <a href="/teacher/dashboard/">
+
+                Dashboard
+
+            </a>
+
+
+            <a href="/create-subject/">
+
+                Create Subject
+
+            </a>
+
+
+            <a href="/view-questions/">
+
+                View Questions
+
+            </a>
+
+
+            <a href="/logout/">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <div class="main">
+
+        <h1 class="title">
+
+            View Questions
+
+        </h1>
+
+
+
+        <!-- FILTER -->
+
+        <form method="GET"
+              class="filter-box">
+
+            <select name="subject">
+
+                <option value="">
+
+                    Select Subject
+
+                </option>
+
+                {% for subject in subjects %}
+
+                <option value="{{ subject.id }}">
+
+                    {{ subject.subject_name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit"
+                    class="filter-btn">
+
+                Filter
+
+            </button>
+
+        </form>
+
+
+
+        <!-- TABLE -->
+
+        <div class="table-box">
+
+            <table>
+
+                <tr>
+
+                    <th>Subject</th>
+
+                    <th>Question</th>
+
+                    <th>Correct Answer</th>
+
+                    <th>Edit</th>
+
+                    <th>Delete</th>
+
+                </tr>
+
+
+                {% for q in questions %}
+
+                <tr>
+
+                    <td>
+
+                        {{ q.subject.subject_name }}
+
+                    </td>
+
+                    <td>
+
+                        <div class="question-text">
+
+                            {{ q.question_text }}
+
+                        </div>
+
+                    </td>
+
+                    <td>
+
+                        {{ q.correct_answer }}
+
+                    </td>
+
+                    <td>
+
+                        <a href="/edit-question/{{ q.id }}/"
+                           class="edit-btn">
+
+                            Edit
+
+                        </a>
+
+                    </td>
+
+                    <td>
+
+                        <a href="/delete-question/{{ q.id }}/"
+                           class="delete-btn">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

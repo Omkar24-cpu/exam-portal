@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Result</title>
+
+    <style>
+
+        body{
+            background:#0f172a;
+            font-family:Arial;
+            color:white;
+        }
+
+        .box{
+
+            width:500px;
+
+            margin:100px auto;
+
+            background:#1e293b;
+
+            padding:40px;
+
+            border-radius:20px;
+
+            text-align:center;
+        }
+
+        h1{
+
+            margin-bottom:30px;
+
+            color:#22c55e;
+        }
+
+        h2{
+
+            margin-top:20px;
+        }
+
+        a{
+
+            display:inline-block;
+
+            margin-top:30px;
+
+            text-decoration:none;
+
+            background:#38bdf8;
+
+            color:white;
+
+            padding:12px 25px;
+
+            border-radius:10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>
+
+        Test Submitted Successfully 🚀
+
+    </h1>
+
+    <h2>
+
+        Subject :
+        {{ subject.subject_name }}
+
+    </h2>
+
+    <h2>
+
+        Total Questions :
+        {{ total_questions }}
+
+    </h2>
+
+    <h2>
+
+        Correct Answers :
+        {{ correct_answers }}
+
+    </h2>
+
+    <h2>
+
+        Wrong Answers :
+        {{ wrong_answers }}
+
+    </h2>
+
+    <h2>
+
+        Score :
+        {{ score }}%
+
+    </h2>
+
+    <a href="/student/dashboard/">
+
+        Back to Dashboard
+
+    </a>
+
+</div>
+
+</body>
+</html>
